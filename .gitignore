@@ -1,0 +1,5 @@
+__pycache__/
+checkpoints/
+chroma_db
+frontend/node_modules
+frontend/build
