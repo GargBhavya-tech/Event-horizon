@@ -3,3 +3,4 @@ checkpoints/
 chroma_db
 frontend/node_modules
 frontend/build
+.env
