@@ -1,0 +1,302 @@
+[
+  {
+    "pseudonym": "Xenon_Flux",
+    "archetype": "technical_operator",
+    "specialty": [
+      "zero_day"
+    ],
+    "rep_score": 920,
+    "joined_months_ago": 42,
+    "writing_quirks": [
+      "over-explains technical details",
+      "uses academic terminology"
+    ],
+    "leet_density": "low",
+    "known_for": "Developing custom exploits for niche IoT devices."
+  },
+  {
+    "pseudonym": "K1llSw1tch",
+    "archetype": "service_vendor",
+    "specialty": [
+      "ddos"
+    ],
+    "rep_score": 450,
+    "joined_months_ago": 18,
+    "writing_quirks": [
+      "uses excessive exclamation marks",
+      "all caps for emphasis"
+    ],
+    "leet_density": "medium",
+    "known_for": "Providing reliable booter services for small-scale attacks."
+  },
+  {
+    "pseudonym": "Silent_Ghost",
+    "archetype": "paranoid_insider",
+    "specialty": [
+      "insider"
+    ],
+    "rep_score": 710,
+    "joined_months_ago": 24,
+    "writing_quirks": [
+      "avoids using pronouns",
+      "frequent ellipses..."
+    ],
+    "leet_density": "none",
+    "known_for": "Leaking internal employee directories from Fortune 500 companies."
+  },
+  {
+    "pseudonym": "N00bSlayer_01",
+    "archetype": "reckless_novice",
+    "specialty": [
+      "fraud"
+    ],
+    "rep_score": 50,
+    "joined_months_ago": 7,
+    "writing_quirks": [
+      "misspells 'obviously'",
+      "asks basic questions"
+    ],
+    "leet_density": "high",
+    "known_for": "Attempting to sell low-quality credit card dumps."
+  },
+  {
+    "pseudonym": "Void_Trader",
+    "archetype": "veteran_broker",
+    "specialty": [
+      "pii"
+    ],
+    "rep_score": 880,
+    "joined_months_ago": 48,
+    "writing_quirks": [
+      "formal grammar",
+      "uses 'per my previous post'"
+    ],
+    "leet_density": "none",
+    "known_for": "Connecting high-tier data thieves with private buyers."
+  },
+  {
+    "pseudonym": "BitCrush_88",
+    "archetype": "technical_operator",
+    "specialty": [
+      "ransomware"
+    ],
+    "rep_score": 630,
+    "joined_months_ago": 30,
+    "writing_quirks": [
+      "uses 'lol' ironically",
+      "heavy use of semicolons"
+    ],
+    "leet_density": "low",
+    "known_for": "Optimizing encryption routines for ransomware-as-a-service."
+  },
+  {
+    "pseudonym": "Cipher_Sleuth",
+    "archetype": "service_vendor",
+    "specialty": [
+      "credentials"
+    ],
+    "rep_score": 520,
+    "joined_months_ago": 14,
+    "writing_quirks": [
+      "starts posts with 'Greetings,'",
+      "uses polite phrasing"
+    ],
+    "leet_density": "none",
+    "known_for": "Offering comprehensive credential stuffing services."
+  },
+  {
+    "pseudonym": "Grim_Reaper_X",
+    "archetype": "reckless_novice",
+    "specialty": [
+      "ddos"
+    ],
+    "rep_score": 120,
+    "joined_months_ago": 9,
+    "writing_quirks": [
+      "aggressive tone",
+      "threatens to dox others"
+    ],
+    "leet_density": "medium",
+    "known_for": "Causing disruptive but inefficient DDoS attacks."
+  },
+  {
+    "pseudonym": "Omicron_Net",
+    "archetype": "paranoid_insider",
+    "specialty": [
+      "pii"
+    ],
+    "rep_score": 600,
+    "joined_months_ago": 20,
+    "writing_quirks": [
+      "writes in short fragments",
+      "constantly mentions VPNs"
+    ],
+    "leet_density": "low",
+    "known_for": "Selling targeted PII from government contractors."
+  },
+  {
+    "pseudonym": "Root_Access",
+    "archetype": "veteran_broker",
+    "specialty": [
+      "zero_day"
+    ],
+    "rep_score": 950,
+    "joined_months_ago": 45,
+    "writing_quirks": [
+      "concise sentences",
+      "uses 'Regards,'"
+    ],
+    "leet_density": "none",
+    "known_for": "Brokering high-value zero-day vulnerabilities to state actors."
+  },
+  {
+    "pseudonym": "Glitch_Witch",
+    "archetype": "technical_operator",
+    "specialty": [
+      "credentials"
+    ],
+    "rep_score": 740,
+    "joined_months_ago": 32,
+    "writing_quirks": [
+      "uses emoji occasionally",
+      "references 90s hacker culture"
+    ],
+    "leet_density": "medium",
+    "known_for": "Automating account takeover scripts."
+  },
+  {
+    "pseudonym": "Paper_Tiger",
+    "archetype": "reckless_novice",
+    "specialty": [
+      "benign"
+    ],
+    "rep_score": 10,
+    "joined_months_ago": 6,
+    "writing_quirks": [
+      "overly confident",
+      "makes false claims about skills"
+    ],
+    "leet_density": "low",
+    "known_for": "Posting fake 'leaks' to gain attention."
+  },
+  {
+    "pseudonym": "Neon_Vulture",
+    "archetype": "service_vendor",
+    "specialty": [
+      "fraud"
+    ],
+    "rep_score": 410,
+    "joined_months_ago": 15,
+    "writing_quirks": [
+      "uses slang like 'guap'",
+      "ends with 'dm for rates'"
+    ],
+    "leet_density": "medium",
+    "known_for": "Selling fraudulent payment processing setups."
+  },
+  {
+    "pseudonym": "Deep_State_Dan",
+    "archetype": "paranoid_insider",
+    "specialty": [
+      "insider"
+    ],
+    "rep_score": 680,
+    "joined_months_ago": 22,
+    "writing_quirks": [
+      "paranoid about timestamps",
+      "uses coded language"
+    ],
+    "leet_density": "none",
+    "known_for": "Providing insider knowledge on security software vulnerabilities."
+  },
+  {
+    "pseudonym": "Cobalt_Strike_Fan",
+    "archetype": "technical_operator",
+    "specialty": [
+      "ransomware"
+    ],
+    "rep_score": 580,
+    "joined_months_ago": 19,
+    "writing_quirks": [
+      "references Cobalt Strike",
+      "uses technical jargon"
+    ],
+    "leet_density": "low",
+    "known_for": "Customizing C2 frameworks for red team operations."
+  },
+  {
+    "pseudonym": "Silver_Tongue",
+    "archetype": "veteran_broker",
+    "specialty": [
+      "credentials"
+    ],
+    "rep_score": 820,
+    "joined_months_ago": 38,
+    "writing_quirks": [
+      "persuasive language",
+      "uses 'trust me'"
+    ],
+    "leet_density": "none",
+    "known_for": "Managing a network of high-quality credential suppliers."
+  },
+  {
+    "pseudonym": "Zero_K",
+    "archetype": "service_vendor",
+    "specialty": [
+      "zero_day"
+    ],
+    "rep_score": 770,
+    "joined_months_ago": 26,
+    "writing_quirks": [
+      "very brief responses",
+      "only replies to trusted users"
+    ],
+    "leet_density": "high",
+    "known_for": "Developing and selling proof-of-concept exploits."
+  },
+  {
+    "pseudonym": "Chaos_Monkey_99",
+    "archetype": "reckless_novice",
+    "specialty": [
+      "ddos"
+    ],
+    "rep_score": 80,
+    "joined_months_ago": 11,
+    "writing_quirks": [
+      "uses 'pwned'",
+      "lots of lolz"
+    ],
+    "leet_density": "high",
+    "known_for": "Trying to crash small gaming servers."
+  },
+  {
+    "pseudonym": "Archive_King",
+    "archetype": "veteran_broker",
+    "specialty": [
+      "pii"
+    ],
+    "rep_score": 890,
+    "joined_months_ago": 44,
+    "writing_quirks": [
+      "uses 'archives' as a noun",
+      "detailed cataloging style"
+    ],
+    "leet_density": "low",
+    "known_for": "Curating massive historical data breaches."
+  },
+  {
+    "pseudonym": "Ghost_In_Shell",
+    "archetype": "technical_operator",
+    "specialty": [
+      "insider"
+    ],
+    "rep_score": 660,
+    "joined_months_ago": 28,
+    "writing_quirks": [
+      "philosophical tangents",
+      "uses 'system' frequently"
+    ],
+    "leet_density": "low",
+    "known_for": "Helping insiders exfiltrate data securely."
+  }
+]
