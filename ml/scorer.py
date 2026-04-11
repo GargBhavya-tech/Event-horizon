@@ -12,12 +12,16 @@ import numpy as np
 from sklearn.metrics import classification_report, precision_score
 from sklearn.preprocessing import LabelEncoder
 
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
 RISK_TIERS = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']
 RISK2IDX = {r: i for i, r in enumerate(RISK_TIERS)}
 IDX2RISK = {i: r for r, i in RISK2IDX.items()}
 
-CHECKPOINT_PATH = 'checkpoints/risk_scorer.pkl'
-ENCODER_PATH = 'checkpoints/risk_encoder.pkl'
+CHECKPOINT_PATH = str(ROOT_DIR / 'checkpoints' / 'risk_scorer.pkl')
+ENCODER_PATH = str(ROOT_DIR / 'checkpoints' / 'risk_encoder.pkl')
 
 URGENCY_PATTERNS = [
     r'\b48\s*hr', r'\b72\s*hr', r'\b24\s*hr', r'limited time',

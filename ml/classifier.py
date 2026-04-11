@@ -18,11 +18,15 @@ from torch.optim import AdamW
 from sklearn.metrics import classification_report, f1_score
 from ml.preprocessor import DarkWebPreprocessor
 
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
 CATEGORIES = ['credentials', 'ransomware', 'zero_day', 'fraud', 'pii', 'ddos', 'insider', 'benign']
 CAT2IDX = {c: i for i, c in enumerate(CATEGORIES)}
 IDX2CAT = {i: c for c, i in CAT2IDX.items()}
 
-CHECKPOINT_DIR = 'checkpoints/threat_bert'
+CHECKPOINT_DIR = str(ROOT_DIR / 'checkpoints' / 'threat_bert')
 MAX_LEN = 256
 BATCH_SIZE = 16
 EPOCHS = 4

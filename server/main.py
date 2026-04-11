@@ -55,10 +55,13 @@ async def startup():
     from rag.pipeline import ThreatRAGPipeline
     from graph.neo4j_engine import ThreatGraphEngine
     from agents.graph import build_agent_pipeline
+    from pathlib import Path
+
+    root_dir = Path(__file__).resolve().parent.parent
 
     state.classifier = ThreatClassifier()
     state.scorer = RiskScorer()
-    state.rag = ThreatRAGPipeline(seed_data_path='data/train_split.json')
+    state.rag = ThreatRAGPipeline(seed_data_path=str(root_dir / 'Synthethicdata' / 'train_split.json'))
     state.graph = ThreatGraphEngine()
     state.pipeline = build_agent_pipeline(state.classifier, state.scorer, state.rag, state.graph)
 
@@ -110,7 +113,9 @@ async def broadcast(event: dict):
 # ── Simulation feed ──────────────────────────────────────────────────────────
 
 async def run_feed():
-    with open('data/synthetic_feed.json') as f:
+    from pathlib import Path
+    root_dir = Path(__file__).resolve().parent.parent
+    with open(root_dir / 'Synthethicdata' / 'synthetic_feed.json') as f:
         dataset = json.load(f)
 
     print(f"[Feed] Starting — {len(dataset)} posts to process")
