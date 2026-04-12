@@ -8,6 +8,8 @@
 
 Event Horizon is an enterprise-grade, real-time threat intelligence pipeline masquerading as a high-stakes "Sin City" casino monitoring system. We built this project from the ground up to perfectly address the HackNite 2026 Rubric, demonstrating a deep integration of foundational LLMs, classical machine learning, and multi-agent systems.
 
+> **Disclaimer:** We explicitly chose not to scrape and use actual dark web data for this project, as doing so would be illegal and a violation of ethical guidelines. All threat intelligence feeds and datasets in this project have been completely synthetically generated for simulation purposes.
+
 ---
 
 ## 🌟 Key Features & Rubric Alignment
