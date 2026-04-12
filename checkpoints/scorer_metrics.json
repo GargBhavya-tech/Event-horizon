@@ -1,0 +1,12 @@
+{
+  "val_weighted_precision": 0.8013401507968757,
+  "risk_tiers": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "n_estimators": 300,
+  "train_samples": 418,
+  "val_samples": 107
+}

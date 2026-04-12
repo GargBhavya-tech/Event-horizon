@@ -1,0 +1,16 @@
+{
+  "best_val_f1": 0.9136529317542599,
+  "categories": [
+    "credentials",
+    "ransomware",
+    "zero_day",
+    "fraud",
+    "pii",
+    "ddos",
+    "insider",
+    "benign"
+  ],
+  "epochs": 4,
+  "train_samples": 418,
+  "val_samples": 107
+}
