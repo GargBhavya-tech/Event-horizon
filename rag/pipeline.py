@@ -4,7 +4,9 @@ rag/pipeline.py — LangChain RAG chain using ChromaDB + Groq (Llama 3).
 import os
 import time
 from typing import Optional
+from dotenv import load_dotenv
 
+load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 
 ASSESSMENT_PROMPT_TEMPLATE = """You are a senior threat intelligence analyst working in a Security Operations Center.
@@ -97,12 +99,17 @@ class ThreatRAGPipeline:
             print("[RAG] No GROQ_API_KEY — LLM assessments will use template fallback")
             return
         try:
-            from groq import Groq
-            self._groq_client = Groq(api_key=GROQ_API_KEY)
+            from langchain_groq import ChatGroq
+            self._llm = ChatGroq(
+                model="llama-3.3-70b-versatile",
+                api_key=GROQ_API_KEY,
+                temperature=0.3,
+                max_tokens=150
+            )
             self._groq_available = True
-            print("[RAG] Groq LLM ready")
+            print("[RAG] LangChain ChatGroq LLM ready")
         except ImportError:
-            print("[RAG] groq package not installed — using fallback")
+            print("[RAG] langchain-groq package not installed — using fallback")
 
     def _embed(self, text: str) -> list:
         if self._use_st and self._st_model:
@@ -133,20 +140,24 @@ class ThreatRAGPipeline:
         if not self._groq_available:
             return self._fallback_assessment(threat_text)
 
-        prompt = ASSESSMENT_PROMPT_TEMPLATE.format(context=context, question=threat_text)
         try:
+            from langchain_core.prompts import PromptTemplate
             t0 = time.time()
-            response = self._groq_client.chat.completions.create(
-                model="llama3-8b-8192",
-                messages=[{"role": "user", "content": prompt}],
-                max_tokens=150,
-                temperature=0.3,
-            )
+            
+            prompt = PromptTemplate.from_template(ASSESSMENT_PROMPT_TEMPLATE)
+            # Create a simple LangChain pipeline (LCEL)
+            chain = prompt | self._llm
+            response = chain.invoke({"context": context, "question": threat_text})
+            
             latency = (time.time() - t0) * 1000
             self._latencies.append(latency)
-            return response.choices[0].message.content.strip()
+            
+            print(f"\n[AI PIPELINE] ✅ Successfully received Llama-3 Output ({(latency):.1f}ms):")
+            print(f"------------\n{response.content.strip()}\n------------\n")
+            
+            return response.content.strip()
         except Exception as e:
-            print(f"[RAG] Groq error: {e}")
+            print(f"[RAG] LangChain LLM error: {e}")
             return self._fallback_assessment(threat_text)
 
     def _fallback_assessment(self, text: str) -> str:

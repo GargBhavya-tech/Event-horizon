@@ -46,6 +46,14 @@ export function useWebSocket() {
         } else if (msg.type === 'history') {
           setThreats(msg.threats || []);
           if (msg.graph) setGraphData(msg.graph);
+        } else if (msg.type === 'stream_token') {
+          console.log(`[LLM STREAM: ${msg.id}] ${msg.chunk}`);
+          setThreats(prev => prev.map(t => {
+            if (t.id === msg.id) {
+              return { ...t, streamed_report: (t.streamed_report || '') + msg.chunk };
+            }
+            return t;
+          }));
         } else if (msg.type === 'reset') {
           setThreats([]);
           setGraphData({ nodes: [], edges: [] });

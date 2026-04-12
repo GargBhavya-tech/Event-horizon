@@ -186,6 +186,27 @@ async def run_feed():
                 'metrics': _build_metrics(),
             })
 
+            if result.get('escalated'):
+                api_key = os.getenv("GROQ_API_KEY", "")
+                if api_key:
+                    try:
+                        from langchain_groq import ChatGroq
+                        from langchain_core.messages import HumanMessage
+                        
+                        stream_llm = ChatGroq(model="llama-3.3-70b-versatile", api_key=api_key, temperature=0.5, max_tokens=150)
+                        prompt = f"Write a concise, professional 3-sentence incident escalation report for a {bert.get('category', 'unknown')} intelligence gathered on the dark web. The risk tier is {risk.get('risk_tier', 'HIGH')}. Do not include introductory text."
+                        
+                        threat_event['streamed_report'] = ""
+                        async for chunk in stream_llm.astream([HumanMessage(content=prompt)]):
+                            threat_event['streamed_report'] += chunk.content
+                            await broadcast({
+                                'type': 'stream_token',
+                                'id': threat_event['id'],
+                                'chunk': chunk.content
+                            })
+                    except Exception as e:
+                        print(f"[Feed] Streaming Error: {e}")
+
         except Exception as e:
             print(f"[Feed] Error processing post {post.get('id')}: {e}")
 

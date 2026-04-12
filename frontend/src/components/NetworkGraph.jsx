@@ -46,15 +46,30 @@ export default function NetworkGraph({ graphData }) {
       .on('zoom', e => g.attr('transform', e.transform))
     );
 
+    const categories = ['credentials', 'ransomware', 'zero_day', 'fraud', 'pii', 'ddos', 'insider', 'benign'];
+    const radiusMap = { 'CRITICAL': 30, 'HIGH': 90, 'MEDIUM': 150, 'LOW': 210 };
+    
+    // Assign specific (x,y) anchors based on Category (angle) and Risk (radius)
+    const getTargetPos = (d) => {
+        const catIdx = categories.indexOf(d.category?.toLowerCase() || 'benign');
+        const angle = ((catIdx === -1 ? 0 : catIdx) / categories.length) * 2 * Math.PI;
+        const radius = radiusMap[d.risk_tier] || 250;
+        return {
+            x: W / 2 + Math.cos(angle) * radius,
+            y: H / 2 + Math.sin(angle) * radius
+        };
+    };
+
     // Simulation
     const simulation = d3.forceSimulation(nodes)
       .force('link', d3.forceLink(edges)
         .id(d => d.id)
-        .distance(60)
-        .strength(0.3))
-      .force('charge', d3.forceManyBody().strength(-120))
-      .force('center', d3.forceCenter(W / 2, H / 2))
-      .force('collision', d3.forceCollide(14));
+        .distance(40)
+        .strength(0.5))
+      .force('charge', d3.forceManyBody().strength(-80))
+      .force('x', d3.forceX(d => getTargetPos(d).x).strength(0.2))
+      .force('y', d3.forceY(d => getTargetPos(d).y).strength(0.2))
+      .force('collision', d3.forceCollide(d => (NODE_RADIUS[d.risk_tier] || 5) + 6).iterations(3));
 
     simRef.current = simulation;
 
@@ -102,6 +117,19 @@ export default function NetworkGraph({ graphData }) {
       .style('z-index', 9999);
 
     node.on('mouseover', (e, d) => {
+      // Find connected nodes
+      const connected = new Set();
+      connected.add(d.id);
+      edges.forEach(edge => {
+        if (edge.source.id === d.id || edge.source === d) connected.add(edge.target.id || edge.target.id);
+        if (edge.target.id === d.id || edge.target === d) connected.add(edge.source.id || edge.source.id);
+      });
+
+      // Highlight subgraph
+      node.style('opacity', n => connected.has(n.id) ? 1 : 0.1);
+      link.style('opacity', l => (l.source.id === d.id || l.target.id === d.id || l.source === d || l.target === d) ? 1 : 0.05)
+          .attr('stroke', l => (l.source.id === d.id || l.target.id === d.id || l.source === d || l.target === d) ? '#fff' : l.type === 'LINKED_CAMPAIGN' ? '#ff6600' : 'rgba(255,215,0,0.25)');
+
       tooltip.transition().duration(150).style('opacity', 1);
       tooltip.html(`<b>${d.category?.toUpperCase() || 'UNKNOWN'}</b><br/>
         Risk: <span style="color:${RISK_COLORS[d.risk_tier]}">${d.risk_tier}</span><br/>
@@ -112,6 +140,9 @@ export default function NetworkGraph({ graphData }) {
     }).on('mousemove', e => {
       tooltip.style('left', (e.pageX + 12) + 'px').style('top', (e.pageY - 10) + 'px');
     }).on('mouseout', () => {
+      node.style('opacity', 1);
+      link.style('opacity', 1)
+          .attr('stroke', l => l.type === 'LINKED_CAMPAIGN' ? '#ff6600' : 'rgba(255,215,0,0.25)');
       tooltip.transition().duration(200).style('opacity', 0);
     });
 

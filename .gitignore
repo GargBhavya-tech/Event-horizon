@@ -1,5 +1,6 @@
 __pycache__/
-checkpoints/
+checkpoints/threat_bert
+checkpoints/risk_scorer.pk
 chroma_db
 frontend/node_modules
 frontend/build

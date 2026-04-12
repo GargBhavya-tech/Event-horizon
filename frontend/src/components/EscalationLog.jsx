@@ -1,10 +1,20 @@
 // components/EscalationLog.jsx — CRITICAL/HIGH threat reports
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { RISK_COLORS, CATEGORY_ICONS, CATEGORY_LABELS } from '../utils/helpers';
 
 export default function EscalationLog({ threats }) {
   const [expanded, setExpanded] = useState(null);
+  const [lastSeen, setLastSeen] = useState(null);
+
   const escalated = threats.filter(t => t.escalated || t.risk_tier === 'CRITICAL' || t.risk_tier === 'HIGH');
+
+  // Auto-expand the newest escalation
+  useEffect(() => {
+    if (escalated.length > 0 && escalated[0].id !== lastSeen) {
+      setExpanded(escalated[0].id);
+      setLastSeen(escalated[0].id);
+    }
+  }, [escalated, lastSeen]);
 
   return (
     <div className="panel escalation-panel">
@@ -47,7 +57,12 @@ export default function EscalationLog({ threats }) {
 
             {expanded === t.id && (
               <div className="escalation-body">
-                {t.report ? (
+                {t.streamed_report ? (
+                  <pre className="esc-report">
+                    {t.streamed_report}
+                    <span className="cursor-blink">|</span>
+                  </pre>
+                ) : t.report ? (
                   <pre className="esc-report">{t.report}</pre>
                 ) : t.assessment ? (
                   <div className="esc-assessment">{t.assessment}</div>
