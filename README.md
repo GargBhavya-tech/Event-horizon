@@ -3,8 +3,8 @@
 > *"The house always watches. Now so do you."*
 
 **HackNite 2026 · AI/ML Track**  
-**Live Deployment Backend:** `[INSERT_RENDER_LINK_HERE]`  
-**Live Deployment Frontend:** `[INSERT_VERCEL_LINK_HERE]`  
+**Live Deployment:** `https://event-horizon-frontend.onrender.com`  
+**API/WS Endpoint:** `https://event-horizon-backend.onrender.com`  
 
 Event Horizon is an enterprise-grade, real-time threat intelligence pipeline masquerading as a high-stakes "Sin City" casino monitoring system. We built this project from the ground up to perfectly address the HackNite 2026 Rubric, demonstrating a deep integration of foundational LLMs, classical machine learning, and multi-agent systems.
 
@@ -127,6 +127,6 @@ npm start
 | **Agentic Framework** | LangGraph |
 | **Backend & WS** | FastAPI, Uvicorn, Python `asyncio` |
 | **Frontend UI/UX** | React, D3.js, Vanilla CSS Glassmorphism |
-| **Deployment** | Render.com (Backend API) / Vercel (Frontend React) |
+| **Deployment** | Render.com (Full Stack — Web Service + Static Site) |
 
 ---
