@@ -48,8 +48,11 @@ state = AppState()
 
 @app.on_event("startup")
 async def startup():
-    print("[Server] Initializing components...")
+    print("[Server] Initializing components in background...")
+    # Run the heavy loading in a background task so the server opens its port immediately
+    asyncio.create_task(initialize_components())
 
+async def initialize_components():
     from ml.classifier import ThreatClassifier
     from ml.scorer import RiskScorer
     from rag.pipeline import ThreatRAGPipeline
@@ -65,7 +68,8 @@ async def startup():
     state.graph = ThreatGraphEngine()
     state.pipeline = build_agent_pipeline(state.classifier, state.scorer, state.rag, state.graph)
 
-    print("[Server] All components ready")
+    print("[Server] All AI components loaded and ready")
+
 
 @app.on_event("shutdown")
 async def shutdown():
